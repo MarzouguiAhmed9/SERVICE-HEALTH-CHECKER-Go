@@ -1,0 +1,57 @@
+server:
+  listen: ":8080"
+  read_header_timeout: 5s
+  read_timeout: 15s
+  write_timeout: 15s
+  idle_timeout: 60s
+  graceful_timeout: 20s
+
+# List of monitoring targets
+# Supported types: http, tcp
+# enabled defaults to true when omitted
+targets:
+  - name: example-http
+    type: http
+    url: https://example.org/
+    method: GET
+    expected_status: [200,301,302]
+    allow_redirects: false
+    skip_tls_verify: false
+    interval: 30s
+    timeout: 4s
+    failure_threshold: 3
+    success_threshold: 2
+    tags:
+      env: demo
+      team: platform
+
+  - name: local-api
+    type: http
+    url: http://localhost:8081/health
+    expected_status: [200]
+    interval: 15s
+    timeout: 2s
+    failure_threshold: 2
+    success_threshold: 2
+    headers:
+      User-Agent: lightmon/1.0
+    tags:
+      component: api
+
+  - name: tcp-redis
+    type: tcp
+    address: 127.0.0.1:6379
+    interval: 20s
+    timeout: 3s
+    failure_threshold: 2
+    success_threshold: 2
+    tags:
+      service: redis
+
+  - name: disabled-example
+    type: http
+    url: https://invalid.invalid/
+    enabled: false
+    interval: 10s
+    timeout: 2s
+

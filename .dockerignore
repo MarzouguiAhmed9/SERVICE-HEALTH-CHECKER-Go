@@ -1,0 +1,14 @@
+# Exclude VCS and build artifacts
+.git
+.gitignore
+README.md
+Dockerfile
+docker-compose.yml
+.github
+*.swp
+*.log
+*.tmp
+/build
+/out
+coverage.*
+

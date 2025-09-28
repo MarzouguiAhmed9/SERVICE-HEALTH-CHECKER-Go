@@ -1,0 +1,20 @@
+groups:
+  - name: lightmon.rules
+    rules:
+      - alert: LightmonTargetDown
+        expr: lightmon_target_state == 3
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Target {{ $labels.name }} is DOWN"
+          description: "The monitored target {{ $labels.name }} has been in the DOWN state for over 1 minute."
+
+      - alert: LightmonHighLatency
+        expr: histogram_quantile(0.95, sum(rate(lightmon_target_latency_seconds_bucket[5m])) by (le,name,type)) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High latency for {{ $labels.name }}"
+          description: "95th percentile latency > 500ms for 5m. Investigate performance issues."
